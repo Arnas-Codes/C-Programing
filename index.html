@@ -1,1022 +1,1142 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>C Programming — Beginner Notes</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #f5f2eb;
-        --paper: #faf8f3;
-        --ink: #1a1a18;
-        --ink-soft: #4a4a44;
-        --ink-faint: #8a8a82;
-        --rule: #d8d4c8;
-        --accent: #c0392b;
-        --code-bg: #1e1e1a;
-        --code-fg: #d4d0c4;
-        --code-green: #a8c97f;
-        --code-yellow: #e8c87a;
-        --code-blue: #7ab8d4;
-        --code-red: #e07878;
-        --code-comment: #6a6a60;
-        --highlight: #f0e8c4;
-        --tip-border: #8aab6e;
-        --tip-bg: #f0f5eb;
-        --warn-border: #c87a2a;
-        --warn-bg: #faf0e6;
-        --depth-bg: #1a1f2e;
-        --depth-paper: #222839;
-        --depth-border: #2e3650;
-        --depth-text: #c8d0e8;
-        --depth-accent: #7eb8f7;
-        --depth-green: #7ecfa8;
-        --depth-yellow: #f0d080;
-        --ex-bg: #f5f8ff;
-        --ex-border: #4a7fc0;
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "IBM Plex Serif", Georgia, serif;
-        font-size: 16px;
-        line-height: 1.75;
-      }
 
-      /* HEADER */
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Programming — Beginner Notes</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --paper: #faf8f3;
+      --ink: #1a1a18;
+      --ink-soft: #4a4a44;
+      --ink-faint: #8a8a82;
+      --rule: #d8d4c8;
+      --accent: #c0392b;
+      --code-bg: #1e1e1a;
+      --code-fg: #d4d0c4;
+      --code-green: #a8c97f;
+      --code-yellow: #e8c87a;
+      --code-blue: #7ab8d4;
+      --code-red: #e07878;
+      --code-comment: #6a6a60;
+      --highlight: #f0e8c4;
+      --tip-border: #8aab6e;
+      --tip-bg: #f0f5eb;
+      --warn-border: #c87a2a;
+      --warn-bg: #faf0e6;
+      --depth-bg: #1a1f2e;
+      --depth-paper: #222839;
+      --depth-border: #2e3650;
+      --depth-text: #c8d0e8;
+      --depth-accent: #7eb8f7;
+      --depth-green: #7ecfa8;
+      --depth-yellow: #f0d080;
+      --ex-bg: #f5f8ff;
+      --ex-border: #4a7fc0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2.5rem 0 2rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .header-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-family: "IBM Plex Serif", serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--paper);
+      margin-bottom: 0.4rem;
+    }
+
+    header p.tagline {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.95rem;
+      color: #a0a09a;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* MODE BAR */
+    .mode-bar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.55rem 1.25rem;
+    }
+
+    .mode-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    .mode-btn {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.32rem 0.85rem;
+      border: 1.5px solid var(--rule);
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .mode-btn:hover:not(.active) {
+      border-color: var(--ink-soft);
+      color: var(--ink);
+    }
+
+    /* NAV */
+    nav.toc {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .toc-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .toc-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.toc a {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 0.8rem 0.8rem;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      letter-spacing: 0.04em;
+    }
+
+    nav.toc a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.25rem 5rem;
+    }
+
+    /* SECTION */
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    .section-number {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-family: "IBM Plex Serif", serif;
+      font-size: clamp(1.35rem, 4vw, 1.8rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    h3 {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 1.65rem 0 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82em;
+      background: var(--highlight);
+      color: var(--accent);
+      padding: 0.1em 0.38em;
+      border-radius: 2px;
+    }
+
+    /* CODE BLOCKS */
+    .code-block {
+      background: var(--code-bg);
+      border-radius: 4px;
+      margin: 1.1rem 0;
+      overflow: hidden;
+    }
+
+    .code-label {
+      background: #2a2a26;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6a6a60;
+      padding: 0.42rem 1.1rem;
+      border-bottom: 1px solid #333330;
+    }
+
+    pre {
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--code-fg);
+    }
+
+    .output-block {
+      background: #141412;
+      border-radius: 4px;
+      margin: 0.35rem 0 1.1rem;
+    }
+
+    .output-label {
+      background: #1a1a16;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--code-green);
+      padding: 0.42rem 1.1rem;
+      border-bottom: 1px solid #2a2a26;
+    }
+
+    .output-block pre {
+      color: #b0c898;
+    }
+
+    .kw {
+      color: var(--code-blue);
+    }
+
+    .fn {
+      color: var(--code-yellow);
+    }
+
+    .str {
+      color: var(--code-green);
+    }
+
+    .num {
+      color: var(--code-red);
+    }
+
+    .cmt {
+      color: var(--code-comment);
+      font-style: italic;
+    }
+
+    .pp {
+      color: #b09ae0;
+    }
+
+    .fmt {
+      color: #f0a84a;
+    }
+
+    /* TIPS/WARNINGS */
+    .tip,
+    .warn {
+      border-left: 3px solid;
+      padding: 0.75rem 1.05rem;
+      margin: 0.9rem 0;
+      border-radius: 0 3px 3px 0;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .tip {
+      border-color: var(--tip-border);
+      background: var(--tip-bg);
+      color: #3a5a28;
+    }
+
+    .warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: #6a3a10;
+    }
+
+    .tip::before {
+      content: "💡 ";
+    }
+
+    .warn::before {
+      content: "⚠️ ";
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+    }
+
+    th {
+      background: var(--ink);
+      color: var(--paper);
+      text-align: left;
+      padding: 0.55rem 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0.52rem 0.85rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-soft);
+    }
+
+    tr:nth-child(even) td {
+      background: #f0ede6;
+    }
+
+    td:first-child {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ANALOGY */
+    .analogy {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      padding: 0.9rem 1.15rem;
+      margin: 1.1rem 0;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .analogy strong {
+      font-style: normal;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* STEPS */
+    .steps {
+      list-style: none;
+      margin: 0.9rem 0;
+      padding: 0;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 0.65rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dotted var(--rule);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      align-items: flex-start;
+    }
+
+    .steps li:last-child {
+      border-bottom: none;
+    }
+
+    .steps li code {
+      flex-shrink: 0;
+    }
+
+    .step-arrow {
+      color: var(--ink-faint);
+      flex-shrink: 0;
+      padding-top: 0.05rem;
+    }
+
+    /* RULE BOX */
+    .rule-box {
+      border: 1.5px solid var(--ink);
+      padding: 0.8rem 1.05rem;
+      margin: 1rem 0;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .rule-box strong {
+      display: block;
+      margin-bottom: 0.22rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* ════ DEPTH MODE ════ */
+    .depth-section {
+      display: none;
+      background: var(--depth-bg);
+      border-radius: 6px;
+      margin: 1.25rem 0;
+      padding: 1.5rem 1.35rem;
+      border: 1px solid var(--depth-border);
+    }
+
+    body.depth-mode .depth-section {
+      display: block;
+    }
+
+    body.depth-mode .normal-section {
+      display: none;
+    }
+
+    .depth-section h4 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--depth-accent);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--depth-border);
+    }
+
+    .depth-section p {
+      color: var(--depth-text);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 0.8rem;
+    }
+
+    .depth-section code {
+      background: #2e3650;
+      color: var(--depth-accent);
+    }
+
+    .d-box {
+      border-left: 3px solid;
+      padding: 0.7rem 0.95rem;
+      margin: 0.8rem 0;
+      border-radius: 0 3px 3px 0;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.86rem;
+    }
+
+    .d-info {
+      border-color: var(--depth-accent);
+      background: #1e2840;
+      color: var(--depth-text);
+    }
+
+    .d-info strong {
+      color: var(--depth-accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .d-warn {
+      border-color: var(--depth-yellow);
+      background: #2e2415;
+      color: #e8d090;
+    }
+
+    .d-warn strong {
+      color: var(--depth-yellow);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .d-ok {
+      border-color: var(--depth-green);
+      background: #162515;
+      color: #9ae8c0;
+    }
+
+    .d-ok strong {
+      color: var(--depth-green);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .d-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0.7rem 0;
+    }
+
+    .d-steps li {
+      display: flex;
+      gap: 0.65rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--depth-border);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.86rem;
+      color: var(--depth-text);
+    }
+
+    .d-steps li:last-child {
+      border-bottom: none;
+    }
+
+    .d-num {
+      background: var(--accent);
+      color: white;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ════ EXERCISES ════ */
+    .exercise-toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 1.75rem;
+      padding: 0.65rem 1.15rem;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      cursor: pointer;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      width: 100%;
+    }
+
+    .exercise-toggle-btn:hover {
+      background: #333330;
+    }
+
+    .ex-arrow {
+      transition: transform 0.2s;
+    }
+
+    .exercise-toggle-btn.open .ex-arrow {
+      transform: rotate(180deg);
+    }
+
+    .exercise-panel {
+      display: none;
+      background: var(--ex-bg);
+      border: 1.5px solid var(--ex-border);
+      border-top: none;
+      border-radius: 0 0 4px 4px;
+      padding: 1.35rem 1.15rem;
+    }
+
+    .exercise-panel.open {
+      display: block;
+    }
+
+    .exercise-panel h4 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ex-border);
+      margin-bottom: 1.1rem;
+    }
+
+    .ex-item {
+      background: white;
+      border: 1px solid #c8d8ee;
+      border-radius: 4px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ex-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .ex-difficulty {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .diff-easy {
+      color: #3a8a3a;
+    }
+
+    .diff-med {
+      color: #c87a20;
+    }
+
+    .diff-hard {
+      color: #c03020;
+    }
+
+    .ex-item h5 {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .ex-item p {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.65rem;
+    }
+
+    .expected {
+      background: #f0f5ea;
+      border-left: 3px solid var(--tip-border);
+      padding: 0.45rem 0.7rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      color: #3a5a28;
+      margin-top: 0.45rem;
+    }
+
+    .expected strong {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.15rem;
+      color: var(--ink-faint);
+    }
+
+    .show-ans-btn {
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      padding: 0.28rem 0.7rem;
+      cursor: pointer;
+      border-radius: 2px;
+      margin-top: 0.55rem;
+      letter-spacing: 0.05em;
+    }
+
+    .show-ans-btn:hover {
+      background: var(--highlight);
+      color: var(--ink);
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.65rem;
+    }
+
+    .answer-box.open {
+      display: block;
+    }
+
+    .answer-box .code-block {
+      margin: 0;
+    }
+
+    .answer-box p {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: #6a6a60;
+      text-align: center;
+      padding: 1.65rem 1.25rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.73rem;
+      letter-spacing: 0.06em;
+      line-height: 2;
+    }
+
+    footer .acc {
+      color: var(--accent);
+    }
+
+    footer .creator {
+      color: #888;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+    }
+
+    footer .creator em {
+      color: #aaa;
+      font-style: normal;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
       header {
-        background: var(--ink);
-        color: var(--paper);
-        padding: 2.5rem 0 2rem;
-        border-bottom: 4px solid var(--accent);
-      }
-      .header-inner {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 0 1.25rem;
-      }
-      .header-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.68rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 0.6rem;
-      }
-      header h1 {
-        font-family: "IBM Plex Serif", serif;
-        font-size: clamp(1.8rem, 5vw, 2.6rem);
-        font-weight: 600;
-        line-height: 1.2;
-        color: var(--paper);
-        margin-bottom: 0.4rem;
-      }
-      header p.tagline {
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.95rem;
-        color: #a0a09a;
-        font-weight: 300;
-        font-style: italic;
+        padding: 1.65rem 0 1.35rem;
       }
 
-      /* MODE BAR */
-      .mode-bar {
-        background: var(--paper);
-        border-bottom: 1px solid var(--rule);
-        padding: 0.55rem 1.25rem;
-      }
-      .mode-bar-inner {
-        max-width: 900px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        flex-wrap: wrap;
-      }
-      .mode-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.68rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-      }
-      .mode-btn {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.72rem;
-        padding: 0.32rem 0.85rem;
-        border: 1.5px solid var(--rule);
-        background: transparent;
-        color: var(--ink-soft);
-        cursor: pointer;
-        border-radius: 2px;
-        letter-spacing: 0.04em;
-        transition: all 0.15s;
-      }
-      .mode-btn.active {
-        background: var(--ink);
-        color: var(--paper);
-        border-color: var(--ink);
-      }
-      .mode-btn:hover:not(.active) {
-        border-color: var(--ink-soft);
-        color: var(--ink);
-      }
-
-      /* NAV */
-      nav.toc {
-        background: var(--paper);
-        border-bottom: 1px solid var(--rule);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-      }
-      .toc-inner {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 0 1.25rem;
-        display: flex;
-        align-items: center;
-        overflow-x: auto;
-        scrollbar-width: none;
-      }
-      .toc-inner::-webkit-scrollbar {
-        display: none;
-      }
-      nav.toc a {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.7rem;
-        color: var(--ink-soft);
-        text-decoration: none;
-        padding: 0.8rem 0.8rem;
-        white-space: nowrap;
-        border-bottom: 2px solid transparent;
-        letter-spacing: 0.04em;
-      }
-      nav.toc a:hover {
-        color: var(--accent);
-        border-bottom-color: var(--accent);
-      }
-
-      /* MAIN */
-      main {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 0 1.25rem 5rem;
-      }
-
-      /* SECTION */
       section {
-        padding: 2.75rem 0;
-        border-bottom: 1px solid var(--rule);
-      }
-      section:last-child {
-        border-bottom: none;
-      }
-      .section-number {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.68rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 0.4rem;
-      }
-      h2 {
-        font-family: "IBM Plex Serif", serif;
-        font-size: clamp(1.35rem, 4vw, 1.8rem);
-        font-weight: 600;
-        color: var(--ink);
-        margin-bottom: 1.1rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 2px solid var(--ink);
-      }
-      h3 {
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.82rem;
-        font-weight: 600;
-        color: var(--ink);
-        margin: 1.65rem 0 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-      }
-      p {
-        margin-bottom: 0.85rem;
-        color: var(--ink-soft);
-      }
-      strong {
-        color: var(--ink);
-        font-weight: 600;
-      }
-      code {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.82em;
-        background: var(--highlight);
-        color: var(--accent);
-        padding: 0.1em 0.38em;
-        border-radius: 2px;
+        padding: 2rem 0;
       }
 
-      /* CODE BLOCKS */
-      .code-block {
-        background: var(--code-bg);
-        border-radius: 4px;
-        margin: 1.1rem 0;
-        overflow: hidden;
-      }
-      .code-label {
-        background: #2a2a26;
-        font-family: "IBM Plex Mono", monospace;
+      nav.toc a {
+        padding: 0.7rem 0.6rem;
         font-size: 0.62rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #6a6a60;
-        padding: 0.42rem 1.1rem;
-        border-bottom: 1px solid #333330;
       }
+
       pre {
-        padding: 1rem 1.2rem;
-        overflow-x: auto;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.8rem;
-        line-height: 1.65;
-        color: var(--code-fg);
-      }
-      .output-block {
-        background: #141412;
-        border-radius: 4px;
-        margin: 0.35rem 0 1.1rem;
-      }
-      .output-label {
-        background: #1a1a16;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.62rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--code-green);
-        padding: 0.42rem 1.1rem;
-        border-bottom: 1px solid #2a2a26;
-      }
-      .output-block pre {
-        color: #b0c898;
-      }
-      .kw {
-        color: var(--code-blue);
-      }
-      .fn {
-        color: var(--code-yellow);
-      }
-      .str {
-        color: var(--code-green);
-      }
-      .num {
-        color: var(--code-red);
-      }
-      .cmt {
-        color: var(--code-comment);
-        font-style: italic;
-      }
-      .pp {
-        color: #b09ae0;
-      }
-      .fmt {
-        color: #f0a84a;
-      }
-
-      /* TIPS/WARNINGS */
-      .tip,
-      .warn {
-        border-left: 3px solid;
-        padding: 0.75rem 1.05rem;
-        margin: 0.9rem 0;
-        border-radius: 0 3px 3px 0;
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.86rem;
-      }
-      .tip {
-        border-color: var(--tip-border);
-        background: var(--tip-bg);
-        color: #3a5a28;
-      }
-      .warn {
-        border-color: var(--warn-border);
-        background: var(--warn-bg);
-        color: #6a3a10;
-      }
-      .tip::before {
-        content: "💡 ";
-      }
-      .warn::before {
-        content: "⚠️ ";
-      }
-
-      /* TABLES */
-      .table-wrap {
-        overflow-x: auto;
-        margin: 1.1rem 0;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.8rem;
-      }
-      th {
-        background: var(--ink);
-        color: var(--paper);
-        text-align: left;
-        padding: 0.55rem 0.85rem;
-        font-weight: 500;
-        letter-spacing: 0.05em;
-        font-size: 0.72rem;
-        text-transform: uppercase;
-      }
-      td {
-        padding: 0.52rem 0.85rem;
-        border-bottom: 1px solid var(--rule);
-        color: var(--ink-soft);
-      }
-      tr:nth-child(even) td {
-        background: #f0ede6;
-      }
-      td:first-child {
-        color: var(--accent);
-        font-weight: 500;
-      }
-
-      /* ANALOGY */
-      .analogy {
-        background: var(--paper);
-        border: 1px solid var(--rule);
-        border-top: 3px solid var(--ink);
-        padding: 0.9rem 1.15rem;
-        margin: 1.1rem 0;
-        font-style: italic;
-        color: var(--ink-soft);
-        font-size: 0.9rem;
-      }
-      .analogy strong {
-        font-style: normal;
-        font-size: 0.65rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-        display: block;
-        margin-bottom: 0.2rem;
-      }
-
-      /* STEPS */
-      .steps {
-        list-style: none;
-        margin: 0.9rem 0;
-        padding: 0;
-      }
-      .steps li {
-        display: flex;
-        gap: 0.65rem;
-        padding: 0.45rem 0;
-        border-bottom: 1px dotted var(--rule);
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.86rem;
-        color: var(--ink-soft);
-        align-items: flex-start;
-      }
-      .steps li:last-child {
-        border-bottom: none;
-      }
-      .steps li code {
-        flex-shrink: 0;
-      }
-      .step-arrow {
-        color: var(--ink-faint);
-        flex-shrink: 0;
-        padding-top: 0.05rem;
-      }
-
-      /* RULE BOX */
-      .rule-box {
-        border: 1.5px solid var(--ink);
-        padding: 0.8rem 1.05rem;
-        margin: 1rem 0;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.8rem;
-        color: var(--ink);
-      }
-      .rule-box strong {
-        display: block;
-        margin-bottom: 0.22rem;
-        font-size: 0.65rem;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-      }
-
-      /* ════ DEPTH MODE ════ */
-      .depth-section {
-        display: none;
-        background: var(--depth-bg);
-        border-radius: 6px;
-        margin: 1.25rem 0;
-        padding: 1.5rem 1.35rem;
-        border: 1px solid var(--depth-border);
-      }
-      body.depth-mode .depth-section {
-        display: block;
-      }
-      body.depth-mode .normal-section {
-        display: none;
-      }
-      .depth-section h4 {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.65rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--depth-accent);
-        margin-bottom: 0.9rem;
-        padding-bottom: 0.45rem;
-        border-bottom: 1px solid var(--depth-border);
-      }
-      .depth-section p {
-        color: var(--depth-text);
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.9rem;
-        line-height: 1.8;
-        margin-bottom: 0.8rem;
-      }
-      .depth-section code {
-        background: #2e3650;
-        color: var(--depth-accent);
-      }
-      .d-box {
-        border-left: 3px solid;
-        padding: 0.7rem 0.95rem;
-        margin: 0.8rem 0;
-        border-radius: 0 3px 3px 0;
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.86rem;
-      }
-      .d-info {
-        border-color: var(--depth-accent);
-        background: #1e2840;
-        color: var(--depth-text);
-      }
-      .d-info strong {
-        color: var(--depth-accent);
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .d-warn {
-        border-color: var(--depth-yellow);
-        background: #2e2415;
-        color: #e8d090;
-      }
-      .d-warn strong {
-        color: var(--depth-yellow);
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .d-ok {
-        border-color: var(--depth-green);
-        background: #162515;
-        color: #9ae8c0;
-      }
-      .d-ok strong {
-        color: var(--depth-green);
-        display: block;
-        margin-bottom: 0.25rem;
-      }
-      .d-steps {
-        list-style: none;
-        padding: 0;
-        margin: 0.7rem 0;
-      }
-      .d-steps li {
-        display: flex;
-        gap: 0.65rem;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid var(--depth-border);
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.86rem;
-        color: var(--depth-text);
-      }
-      .d-steps li:last-child {
-        border-bottom: none;
-      }
-      .d-num {
-        background: var(--accent);
-        color: white;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.65rem;
-        width: 1.35rem;
-        height: 1.35rem;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        margin-top: 0.1rem;
-      }
-
-      /* ════ EXERCISES ════ */
-      .exercise-toggle-btn {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.6rem;
-        margin-top: 1.75rem;
-        padding: 0.65rem 1.15rem;
-        background: var(--ink);
-        color: var(--paper);
-        border: none;
-        cursor: pointer;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        border-radius: 2px;
-        width: 100%;
-      }
-      .exercise-toggle-btn:hover {
-        background: #333330;
-      }
-      .ex-arrow {
-        transition: transform 0.2s;
-      }
-      .exercise-toggle-btn.open .ex-arrow {
-        transform: rotate(180deg);
-      }
-      .exercise-panel {
-        display: none;
-        background: var(--ex-bg);
-        border: 1.5px solid var(--ex-border);
-        border-top: none;
-        border-radius: 0 0 4px 4px;
-        padding: 1.35rem 1.15rem;
-      }
-      .exercise-panel.open {
-        display: block;
-      }
-      .exercise-panel h4 {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.65rem;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--ex-border);
-        margin-bottom: 1.1rem;
-      }
-      .ex-item {
-        background: white;
-        border: 1px solid #c8d8ee;
-        border-radius: 4px;
-        padding: 1rem 1.15rem;
-        margin-bottom: 0.9rem;
-      }
-      .ex-item:last-child {
-        margin-bottom: 0;
-      }
-      .ex-difficulty {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.6rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-bottom: 0.35rem;
-      }
-      .diff-easy {
-        color: #3a8a3a;
-      }
-      .diff-med {
-        color: #c87a20;
-      }
-      .diff-hard {
-        color: #c03020;
-      }
-      .ex-item h5 {
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.92rem;
-        font-weight: 600;
-        color: var(--ink);
-        margin-bottom: 0.45rem;
-      }
-      .ex-item p {
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.86rem;
-        color: var(--ink-soft);
-        margin-bottom: 0.65rem;
-      }
-      .expected {
-        background: #f0f5ea;
-        border-left: 3px solid var(--tip-border);
-        padding: 0.45rem 0.7rem;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.76rem;
-        color: #3a5a28;
-        margin-top: 0.45rem;
-      }
-      .expected strong {
-        font-size: 0.62rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        display: block;
-        margin-bottom: 0.15rem;
-        color: var(--ink-faint);
-      }
-      .show-ans-btn {
-        background: transparent;
-        border: 1px solid var(--rule);
-        color: var(--ink-soft);
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 0.68rem;
-        padding: 0.28rem 0.7rem;
-        cursor: pointer;
-        border-radius: 2px;
-        margin-top: 0.55rem;
-        letter-spacing: 0.05em;
-      }
-      .show-ans-btn:hover {
-        background: var(--highlight);
-        color: var(--ink);
-      }
-      .answer-box {
-        display: none;
-        margin-top: 0.65rem;
-      }
-      .answer-box.open {
-        display: block;
-      }
-      .answer-box .code-block {
-        margin: 0;
-      }
-      .answer-box p {
-        font-family: "IBM Plex Sans", sans-serif;
-        font-size: 0.82rem;
-        color: var(--ink-soft);
-        margin-bottom: 0.4rem;
-      }
-
-      /* FOOTER */
-      footer {
-        background: var(--ink);
-        color: #6a6a60;
-        text-align: center;
-        padding: 1.65rem 1.25rem;
-        font-family: "IBM Plex Mono", monospace;
         font-size: 0.73rem;
-        letter-spacing: 0.06em;
-        line-height: 2;
-      }
-      footer .acc {
-        color: var(--accent);
-      }
-      footer .creator {
-        color: #888;
-        font-size: 0.65rem;
-        letter-spacing: 0.12em;
-      }
-      footer .creator em {
-        color: #aaa;
-        font-style: normal;
+        padding: 0.85rem 0.9rem;
       }
 
-      /* RESPONSIVE */
-      @media (max-width: 600px) {
-        header {
-          padding: 1.65rem 0 1.35rem;
-        }
-        section {
-          padding: 2rem 0;
-        }
-        nav.toc a {
-          padding: 0.7rem 0.6rem;
-          font-size: 0.62rem;
-        }
-        pre {
-          font-size: 0.73rem;
-          padding: 0.85rem 0.9rem;
-        }
-        .code-label,
-        .output-label {
-          font-size: 0.58rem;
-          padding: 0.38rem 0.85rem;
-        }
-        h2 {
-          font-size: 1.3rem;
-        }
-        .steps li {
-          font-size: 0.82rem;
-        }
-        table {
-          font-size: 0.73rem;
-        }
-        th,
-        td {
-          padding: 0.42rem 0.6rem;
-        }
-        .exercise-panel {
-          padding: 1rem 0.85rem;
-        }
-        .ex-item {
-          padding: 0.85rem 0.9rem;
-        }
-        .depth-section {
-          padding: 1.15rem 0.95rem;
-        }
-        .d-box {
-          padding: 0.6rem 0.8rem;
-          font-size: 0.82rem;
-        }
+      .code-label,
+      .output-label {
+        font-size: 0.58rem;
+        padding: 0.38rem 0.85rem;
       }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="header-inner">
-        <div class="header-label">Reference Document · C Language</div>
-        <h1>C Programming<br />Beginner Notes</h1>
-        <p class="tagline">Simple. Clear. No fluff.</p>
-      </div>
-    </header>
 
-    <div class="mode-bar">
-      <div class="mode-bar-inner">
-        <span class="mode-label">Mode:</span>
-        <button class="mode-btn active" onclick="setMode('normal')">
-          📖 Normal
-        </button>
-        <button class="mode-btn" onclick="setMode('depth')">
-          🔬 Depth Mode
-        </button>
-      </div>
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      .steps li {
+        font-size: 0.82rem;
+      }
+
+      table {
+        font-size: 0.73rem;
+      }
+
+      th,
+      td {
+        padding: 0.42rem 0.6rem;
+      }
+
+      .exercise-panel {
+        padding: 1rem 0.85rem;
+      }
+
+      .ex-item {
+        padding: 0.85rem 0.9rem;
+      }
+
+      .depth-section {
+        padding: 1.15rem 0.95rem;
+      }
+
+      .d-box {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-label">Reference Document · C Language</div>
+      <h1>C Programming<br />Beginner Notes</h1>
+      <p class="tagline">Simple. Clear. No fluff.</p>
     </div>
+  </header>
 
-    <nav class="toc">
-      <div class="toc-inner">
-        <a href="#skeleton">01 Skeleton</a>
-        <a href="#variables">02 Variables</a>
-        <a href="#io">03 I/O</a>
-        <a href="#operators">04 Operators</a>
-        <a href="#conditions">05 Conditions</a>
-        <a href="#cheatsheet">Cheat Sheet</a>
-      </div>
-    </nav>
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <span class="mode-label">Mode:</span>
+      <button class="mode-btn active" onclick="setMode('normal')">
+        📖 Normal
+      </button>
+      <button class="mode-btn" onclick="setMode('depth')">
+        🔬 Depth Mode
+      </button>
+    </div>
+  </div>
 
-    <main>
-      <!-- ══ TOPIC 1 ══ -->
-      <section id="skeleton">
-        <div class="section-number">Topic 01</div>
-        <h2>The Skeleton (Boilerplate)</h2>
+  <nav class="toc">
+    <div class="toc-inner">
+      <a href="#skeleton">01 Skeleton</a>
+      <a href="#variables">02 Variables</a>
+      <a href="#io">03 I/O</a>
+      <a href="#operators">04 Operators</a>
+      <a href="#conditions">05 Conditions</a>
+      <a href="#cheatsheet">Cheat Sheet</a>
+    </div>
+  </nav>
 
-        <div class="normal-section">
-          <p>
-            Every single C program starts with this. Don't overthink it — just
-            memorize it like the ABCs.
-          </p>
-          <div class="code-block">
-            <div class="code-label">c — boilerplate</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+  <main>
+    <!-- ══ TOPIC 1 ══ -->
+    <section id="skeleton">
+      <div class="section-number">Topic 01</div>
+      <h2>The Skeleton (Boilerplate)</h2>
+
+      <div class="normal-section">
+        <p>
+          Every single C program starts with this. Don't overthink it — just
+          memorize it like the ABCs.
+        </p>
+        <div class="code-block">
+          <div class="code-label">c — boilerplate</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="cmt">// your code goes here</span>
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <h3>What does each part mean?</h3>
-          <ul class="steps">
-            <li>
-              <code>#include &lt;stdio.h&gt;</code
-              ><span class="step-arrow">→</span>Imports a toolbox. Without it,
-              you can't print or read anything. Like plugging in a power socket
-              before using electricity.
-            </li>
-            <li>
-              <code>int main()</code><span class="step-arrow">→</span>This is
-              where your program starts. The computer always looks for
-              <code>main()</code> first.
-            </li>
-            <li>
-              <code>{ }</code><span class="step-arrow">→</span>The curly braces
-              are like a room. Everything inside belongs to <code>main()</code>.
-            </li>
-            <li>
-              <code>// your code here</code><span class="step-arrow">→</span>A
-              comment. The computer ignores this — it's just a note for you.
-            </li>
-            <li>
-              <code>return 0;</code><span class="step-arrow">→</span>Tells the
-              computer "I'm done, everything went fine." (0 = success ✅)
-            </li>
-          </ul>
-          <div class="rule-box">
-            <strong>Golden Rule</strong>Every <code>{</code> needs a closing
-            <code>}</code>. Every statement ends with <code>;</code>. Forget
-            these → error.
-          </div>
         </div>
+        <h3>What does each part mean?</h3>
+        <ul class="steps">
+          <li>
+            <code>#include &lt;stdio.h&gt;</code><span class="step-arrow">→</span>Imports a toolbox. Without it,
+            you can't print or read anything. Like plugging in a power socket
+            before using electricity.
+          </li>
+          <li>
+            <code>int main()</code><span class="step-arrow">→</span>This is
+            where your program starts. The computer always looks for
+            <code>main()</code> first.
+          </li>
+          <li>
+            <code>{ }</code><span class="step-arrow">→</span>The curly braces
+            are like a room. Everything inside belongs to <code>main()</code>.
+          </li>
+          <li>
+            <code>// your code here</code><span class="step-arrow">→</span>A
+            comment. The computer ignores this — it's just a note for you.
+          </li>
+          <li>
+            <code>return 0;</code><span class="step-arrow">→</span>Tells the
+            computer "I'm done, everything went fine." (0 = success ✅)
+          </li>
+        </ul>
+        <div class="rule-box">
+          <strong>Golden Rule</strong>Every <code>{</code> needs a closing
+          <code>}</code>. Every statement ends with <code>;</code>. Forget
+          these → error.
+        </div>
+      </div>
 
-        <div class="depth-section">
-          <h4>🔬 Depth Mode — The Skeleton, Fully Explained</h4>
+      <div class="depth-section">
+        <h4>🔬 Depth Mode — The Skeleton, Fully Explained</h4>
+        <p>
+          Think of a C program like a formal letter to the computer. It has a
+          strict format it expects. Miss any part and it refuses to cooperate.
+        </p>
+        <div class="d-box d-info">
+          <strong>#include &lt;stdio.h&gt; — what is this really?</strong><code>#include</code> is a preprocessor
+          directive — it runs before
+          your code even starts. <code>stdio.h</code> stands for Standard
+          Input Output header. It contains the instructions for
+          <code>printf</code> and <code>scanf</code>. Without it, C simply
+          doesn't know what "printf" is — like trying to drive with no engine.
+        </div>
+        <div class="d-box d-info">
+          <strong>int main() — why "int"? Why "main"?</strong>The
+          <code>int</code> means "this function gives back a whole number when
+          done." The name <code>main</code> is special — it's the only name
+          the computer recognises as the starting point. You can't rename it.
+          The <code>()</code> means it's a function — a block of code that
+          does a job.
+        </div>
+        <div class="d-box d-info">
+          <strong>return 0; — why zero?</strong>When your program finishes, it
+          sends a number back to the operating system. <code>0</code> means
+          "mission complete, no problems." Any other number signals something
+          went wrong. Think of it like texting your boss "done ✅" when a task
+          finishes.
+        </div>
+        <div class="d-box d-warn">
+          <strong>⚠️ The #1 beginner mistake</strong>Forgetting the semicolon
+          <code>;</code> at the end of a line. In C, every statement must end
+          with <code>;</code> — it's the full stop of the sentence. No
+          semicolon = the computer keeps reading and gets completely confused.
+        </div>
+        <div class="d-box d-ok">
+          <strong>✅ Memory trick — H·I·R</strong>Header → int main → Return
+          0. Say it before you sleep. Every single C program you ever write
+          starts with these three things in this order.
+        </div>
+      </div>
+
+      <button class="exercise-toggle-btn" onclick="toggleEx(this)">
+        <span>✏️ Exercises — Topic 01: Skeleton</span><span class="ex-arrow">▼</span>
+      </button>
+      <div class="exercise-panel">
+        <h4>Practice Problems</h4>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 1 — Hello, Suchi!</h5>
           <p>
-            Think of a C program like a formal letter to the computer. It has a
-            strict format it expects. Miss any part and it refuses to cooperate.
+            Write a complete C program that prints
+            <code>Hello, Suchi!</code> on one line and
+            <code>Welcome to C!</code> on the next. Use <code>\n</code> to
+            separate them or Moves to the next line after printing. If you put (Habiba\nSuchi) Suchi will printed in
+            second line. printf() use to print something, Inside the bracket you put your code what you want to print.
           </p>
-          <div class="d-box d-info">
-            <strong>#include &lt;stdio.h&gt; — what is this really?</strong
-            ><code>#include</code> is a preprocessor directive — it runs before
-            your code even starts. <code>stdio.h</code> stands for Standard
-            Input Output header. It contains the instructions for
-            <code>printf</code> and <code>scanf</code>. Without it, C simply
-            doesn't know what "printf" is — like trying to drive with no engine.
+          <div class="expected">
+            <strong>Expected Output</strong>Hello, Suchi!<br />Welcome to C!
           </div>
-          <div class="d-box d-info">
-            <strong>int main() — why "int"? Why "main"?</strong>The
-            <code>int</code> means "this function gives back a whole number when
-            done." The name <code>main</code> is special — it's the only name
-            the computer recognises as the starting point. You can't rename it.
-            The <code>()</code> means it's a function — a block of code that
-            does a job.
-          </div>
-          <div class="d-box d-info">
-            <strong>return 0; — why zero?</strong>When your program finishes, it
-            sends a number back to the operating system. <code>0</code> means
-            "mission complete, no problems." Any other number signals something
-            went wrong. Think of it like texting your boss "done ✅" when a task
-            finishes.
-          </div>
-          <div class="d-box d-warn">
-            <strong>⚠️ The #1 beginner mistake</strong>Forgetting the semicolon
-            <code>;</code> at the end of a line. In C, every statement must end
-            with <code>;</code> — it's the full stop of the sentence. No
-            semicolon = the computer keeps reading and gets completely confused.
-          </div>
-          <div class="d-box d-ok">
-            <strong>✅ Memory trick — H·I·R</strong>Header → int main → Return
-            0. Say it before you sleep. Every single C program you ever write
-            starts with these three things in this order.
-          </div>
-        </div>
-
-        <button class="exercise-toggle-btn" onclick="toggleEx(this)">
-          <span>✏️ Exercises — Topic 01: Skeleton</span
-          ><span class="ex-arrow">▼</span>
-        </button>
-        <div class="exercise-panel">
-          <h4>Practice Problems</h4>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 1 — Hello, Suchi!</h5>
-            <p>
-              Write a complete C program that prints
-              <code>Hello, Suchi!</code> on one line and
-              <code>Welcome to C!</code> on the next. Use <code>\n</code> to
-              separate them.
-            </p>
-            <div class="expected">
-              <strong>Expected Output</strong>Hello, Suchi!<br />Welcome to C!
-            </div>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="fn">printf</span>(<span class="str">"Hello, Suchi!\nWelcome to C!"</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 2 — Three Lines About You</h5>
-            <p>
-              Write a program that prints your name, your city, and your
-              favourite subject — each on a separate line using <code>\n</code>.
-            </p>
-            <div class="expected">
-              <strong>Expected Output (example)</strong>Arnas<br />Dhaka<br />C
-              Programming
-            </div>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 2 — Three Lines About You</h5>
+          <p>
+            Write a program that prints your name, your city, and your
+            favourite subject — each on a separate line using <code>\n</code>.
+          </p>
+          <div class="expected">
+            <strong>Expected Output (example)</strong>Arnas<br />Dhaka<br />C
+            Programming
+          </div>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="fn">printf</span>(<span class="str">"Arnas\nDhaka\nC Programming"</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-med">◆ Medium</div>
-            <h5>Ex 3 — Fix the Broken Code</h5>
-            <p>
-              The code below has 3 mistakes. Find and fix them so it prints
-              <code>C is fun!</code>
-            </p>
-            <div class="code-block">
-              <div class="code-label">broken code</div>
-              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-med">◆ Medium</div>
+          <h5>Ex 3 — Fix the Broken Code</h5>
+          <p>
+            The code below has 3 mistakes. Find and fix them so it prints
+            <code>C is fun!</code>
+          </p>
+          <div class="code-block">
+            <div class="code-label">broken code</div>
+            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="fn">printf</span>("C is fun!")
     return <span class="num">0</span>
-}</pre>
-            </div>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <p>
-                Mistakes: (1) Missing <code>;</code> after printf, (2) Missing
-                <code>;</code> after return 0, (3) Missing closing
-                <code>}</code>
-              </p>
-              <div class="code-block">
-                <div class="code-label">fixed</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+</pre>
+          </div>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <p>
+              Mistakes: (1) Missing <code>;</code> after printf, (2) Missing
+              <code>;</code> after return 0, (3) Missing closing
+              <code>}</code>
+            </p>
+            <div class="code-block">
+              <div class="code-label">fixed</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="fn">printf</span>(<span class="str">"C is fun!"</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ══ TOPIC 2 ══ -->
-      <section id="variables">
-        <div class="section-number">Topic 02</div>
-        <h2>Variables &amp; Data Types</h2>
+    <!-- ══ TOPIC 2 ══ -->
+    <section id="variables">
+      <div class="section-number">Topic 02</div>
+      <h2>Variables &amp; Data Types</h2>
 
-        <div class="normal-section">
-          <p>
-            A variable is just a <strong>named box</strong> that stores a value
-            in memory.
-          </p>
-          <h3>The 4 Main Types</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Type</th>
-                  <th>Stores</th>
-                  <th>Example</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>int</td>
-                  <td>Whole numbers</td>
-                  <td>1, 42, -7</td>
-                </tr>
-                <tr>
-                  <td>float</td>
-                  <td>Decimal numbers</td>
-                  <td>3.14, 1.9</td>
-                </tr>
-                <tr>
-                  <td>double</td>
-                  <td>Long decimals</td>
-                  <td>3.141592653</td>
-                </tr>
-                <tr>
-                  <td>char</td>
-                  <td>One single letter</td>
-                  <td>'A', 'Z'</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tip">
-            For more than one letter (a word), use <code>char name[20]</code> —
-            the number is the max length.
-          </div>
-          <div class="tip">
-            <code>char</code> uses <strong>single quotes</strong>
-            <code>'A'</code>. Text (strings) use <strong>double quotes</strong>
-            <code>"Hello"</code>.
-          </div>
-          <h3>Example — Adding Two Numbers</h3>
-          <div class="code-block">
-            <div class="code-label">c — addition</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+      <div class="normal-section">
+        <p>
+          A variable is just a <strong>named box</strong> that stores a value
+          in memory.
+        </p>
+        <h3>The 4 Main Types</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Stores</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>int</td>
+                <td>Whole numbers</td>
+                <td>1, 42, -7</td>
+              </tr>
+              <tr>
+                <td>float</td>
+                <td>Decimal numbers</td>
+                <td>3.14, 1.9</td>
+              </tr>
+              <tr>
+                <td>double</td>
+                <td>Long decimals</td>
+                <td>3.141592653</td>
+              </tr>
+              <tr>
+                <td>char</td>
+                <td>One single letter</td>
+                <td>'A', 'Z'</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip">
+          For more than one letter (a word), use <code>char name[20]</code> —
+          the number is the max length.
+        </div>
+        <div class="tip">
+          <code>char</code> uses <strong>single quotes</strong>
+          <code>'A'</code>. Text (strings) use <strong>double quotes</strong>
+          <code>"Hello"</code>.
+
+          <pre class="code-block"><span">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+<span >int</span> <span class="fn">main</span>() {
+    <span class="kw">// A single character uses 'single quotes'
+    char grade = 'A+';</span>
+
+    <span class="kw">// A string (text) uses "double quotes"
+    char name[] = "Suchi";</span>
+
+    
+    sum = a + b;
+    <span class="fn">printf</span>(<span class="str">"Name: <span class="fmt">%s</span>, name");
+    <span class="fn">printf</span>(<span class="str">"Grade: <span class="fmt">%s</span>, Grade");
+}
+    <span>Name: Suchi</span>
+    <span>Grade: A+</span></pre>
+
+        </div>
+        <h3>Example — Adding Two Numbers</h3>
+        <div class="code-block">
+          <div class="code-label">c — addition</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a = <span class="num">5</span>;
     <span class="kw">int</span> b = <span class="num">10</span>;
@@ -1025,118 +1145,116 @@
     <span class="fn">printf</span>(<span class="str">"The sum of <span class="fmt">%d</span> and <span class="fmt">%d</span> is: <span class="fmt">%d</span>"</span>, a, b, sum);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <h3>Step by Step</h3>
-          <ul class="steps">
-            <li>
-              <code>int a = 5;</code><span class="step-arrow">→</span>Create a
-              box called <code>a</code>, put <code>5</code> inside.
-            </li>
-            <li>
-              <code>int b = 10;</code><span class="step-arrow">→</span>Create a
-              box called <code>b</code>, put <code>10</code> inside.
-            </li>
-            <li>
-              <code>int sum;</code><span class="step-arrow">→</span>Create an
-              empty box called <code>sum</code>.
-            </li>
-            <li>
-              <code>sum = a + b;</code><span class="step-arrow">→</span>Add
-              <code>a</code> and <code>b</code>, store result in
-              <code>sum</code>.
-            </li>
-            <li>
-              <code>printf(...)</code><span class="step-arrow">→</span>Print it
-              to the screen.
-            </li>
-          </ul>
-          <div class="analogy">
-            <strong>Analogy</strong>You have an apple in one hand (a=5) and an
-            orange in the other (b=10). You drop both in a basket (sum). The
-            basket now holds 15.
-          </div>
-          <div class="tip">
-            <code>%d</code> is a placeholder.
-            <code>"The sum of %d and %d is: %d"</code> →
-            <code>"The sum of 5 and 10 is: 15"</code>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output</div>
-            <pre>The sum of 5 and 10 is: 15</pre>
-          </div>
         </div>
+        <h3>Step by Step</h3>
+        <ul class="steps">
+          <li>
+            <code>int a = 5;</code><span class="step-arrow">→</span>Create a
+            box called <code>a</code>, put <code>5</code> inside.
+          </li>
+          <li>
+            <code>int b = 10;</code><span class="step-arrow">→</span>Create a
+            box called <code>b</code>, put <code>10</code> inside.
+          </li>
+          <li>
+            <code>int sum;</code><span class="step-arrow">→</span>Create an
+            empty box called <code>sum</code>.
+          </li>
+          <li>
+            <code>sum = a + b;</code><span class="step-arrow">→</span>Add
+            <code>a</code> and <code>b</code>, store result in
+            <code>sum</code>.
+          </li>
+          <li>
+            <code>printf(...)</code><span class="step-arrow">→</span>Print it
+            to the screen.
+          </li>
+        </ul>
+        <div class="analogy">
+          <strong>Analogy</strong>You have an apple in one hand (a=5) and an
+          orange in the other (b=10). You drop both in a basket (sum). The
+          basket now holds 15.
+        </div>
+        <div class="tip">
+          <code>%d</code> is a placeholder.
+          <code>"The sum of %d and %d is: %d"</code> →
+          <code>"The sum of 5 and 10 is: 15"</code>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output</div>
+          <pre>The sum of 5 and 10 is: 15</pre>
+        </div>
+      </div>
 
-        <div class="depth-section">
-          <h4>🔬 Depth Mode — Variables and Memory</h4>
+      <div class="depth-section">
+        <h4>🔬 Depth Mode — Variables and Memory</h4>
+        <p>
+          When you write <code>int a = 5;</code>, three things happen inside
+          the computer at the same moment:
+        </p>
+        <ul class="d-steps">
+          <li>
+            <span class="d-num">1</span>The computer reserves a small space in
+            RAM (memory) — like renting a locker.
+          </li>
+          <li>
+            <span class="d-num">2</span>It labels that locker
+            <code>a</code> so you can find it later by name.
+          </li>
+          <li>
+            <span class="d-num">3</span>It places the number
+            <code>5</code> inside the locker.
+          </li>
+        </ul>
+        <div class="d-box d-info">
+          <strong>Why do data types matter?</strong>Different types take up
+          different amounts of memory. <code>int</code> = 4 bytes,
+          <code>char</code> = 1 byte, <code>double</code> = 8 bytes. If you
+          store <code>3.14</code> in an <code>int</code>, C silently cuts off
+          the decimal and only stores <code>3</code> — no warning. That's a
+          sneaky bug.
+        </div>
+        <div class="d-box d-warn">
+          <strong>⚠️ Never use a variable before giving it a value</strong>If
+          you write <code>int sum;</code> and print it without setting it, you
+          get a random garbage number — whatever was in that memory slot
+          before. Always initialise your variables before using them.
+        </div>
+        <div class="d-box d-info">
+          <strong>What does %d actually mean?</strong><code>%d</code> stands
+          for decimal integer. It tells <code>printf</code>: "when you get
+          here, grab the next variable from my list and print it as a whole
+          number." Variables after the quotes match left to right — first
+          <code>%d</code> gets the first variable, and so on.
+        </div>
+        <div class="d-box d-ok">
+          <strong>✅ Good habit — name variables clearly</strong><code>int age = 21;</code> is ten times better than
+          <code>int x = 21;</code>. When you revisit your code after a week,
+          you'll thank yourself for the clarity.
+        </div>
+      </div>
+
+      <button class="exercise-toggle-btn" onclick="toggleEx(this)">
+        <span>✏️ Exercises — Topic 02: Variables</span><span class="ex-arrow">▼</span>
+      </button>
+      <div class="exercise-panel">
+        <h4>Practice Problems</h4>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 1 — Store and Print</h5>
           <p>
-            When you write <code>int a = 5;</code>, three things happen inside
-            the computer at the same moment:
+            Create three variables for You: age = <code>21</code> (int),
+            height = <code>5.4</code> (float), initial =
+            <code>'S'</code> (char). Print all three on one line:
+            <code>Age: 21, Height: 5.40, Initial: S</code>
           </p>
-          <ul class="d-steps">
-            <li>
-              <span class="d-num">1</span>The computer reserves a small space in
-              RAM (memory) — like renting a locker.
-            </li>
-            <li>
-              <span class="d-num">2</span>It labels that locker
-              <code>a</code> so you can find it later by name.
-            </li>
-            <li>
-              <span class="d-num">3</span>It places the number
-              <code>5</code> inside the locker.
-            </li>
-          </ul>
-          <div class="d-box d-info">
-            <strong>Why do data types matter?</strong>Different types take up
-            different amounts of memory. <code>int</code> = 4 bytes,
-            <code>char</code> = 1 byte, <code>double</code> = 8 bytes. If you
-            store <code>3.14</code> in an <code>int</code>, C silently cuts off
-            the decimal and only stores <code>3</code> — no warning. That's a
-            sneaky bug.
-          </div>
-          <div class="d-box d-warn">
-            <strong>⚠️ Never use a variable before giving it a value</strong>If
-            you write <code>int sum;</code> and print it without setting it, you
-            get a random garbage number — whatever was in that memory slot
-            before. Always initialise your variables before using them.
-          </div>
-          <div class="d-box d-info">
-            <strong>What does %d actually mean?</strong><code>%d</code> stands
-            for decimal integer. It tells <code>printf</code>: "when you get
-            here, grab the next variable from my list and print it as a whole
-            number." Variables after the quotes match left to right — first
-            <code>%d</code> gets the first variable, and so on.
-          </div>
-          <div class="d-box d-ok">
-            <strong>✅ Good habit — name variables clearly</strong
-            ><code>int age = 21;</code> is ten times better than
-            <code>int x = 21;</code>. When you revisit your code after a week,
-            you'll thank yourself for the clarity.
-          </div>
-        </div>
-
-        <button class="exercise-toggle-btn" onclick="toggleEx(this)">
-          <span>✏️ Exercises — Topic 02: Variables</span
-          ><span class="ex-arrow">▼</span>
-        </button>
-        <div class="exercise-panel">
-          <h4>Practice Problems</h4>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 1 — Store and Print</h5>
-            <p>
-              Create three variables for Suchi: age = <code>21</code> (int),
-              height = <code>5.4</code> (float), initial =
-              <code>'S'</code> (char). Print all three on one line:
-              <code>Age: 21, Height: 5.40, Initial: S</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> age = <span class="num">21</span>;
     <span class="kw">float</span> height = <span class="num">5.4</span>;
@@ -1144,125 +1262,127 @@
     <span class="fn">printf</span>(<span class="str">"Age: <span class="fmt">%d</span>, Height: <span class="fmt">%.2f</span>, Initial: <span class="fmt">%c</span>"</span>, age, height, initial);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 2 — Multiply Two Numbers</h5>
-            <p>
-              Create <code>x = 6</code> and <code>y = 7</code>. Store their
-              product in <code>result</code> and print:
-              <code>6 times 7 is 42</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 2 — Multiply Two Numbers</h5>
+          <p>
+            Create <code>x = 6</code> and <code>y = 7</code>. Store their
+            product in <code>result</code> and print:
+            <code>6 times 7 is 42</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> x = <span class="num">6</span>, y = <span class="num">7</span>, result;
     result = x * y;
     <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> times <span class="fmt">%d</span> is <span class="fmt">%d</span>"</span>, x, y, result);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-med">◆ Medium</div>
-            <h5>Ex 3 — Temperature Converter</h5>
-            <p>
-              Store <code>celsius = 37.0</code> as a float. Convert to
-              Fahrenheit: <code>f = (c × 9/5) + 32</code>. Print:
-              <code>37.00°C = 98.60°F</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-med">◆ Medium</div>
+          <h5>Ex 3 — Temperature Converter</h5>
+          <p>
+            Store <code>celsius = 37.0</code> as a float. Convert to
+            Fahrenheit: <code>f = (c × 9/5) + 32</code>. Print:
+            <code>37.00°C = 98.60°F</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">float</span> celsius = <span class="num">37.0</span>;
     <span class="kw">float</span> fahrenheit = (celsius * <span class="num">9</span> / <span class="num">5</span>) + <span class="num">32</span>;
     <span class="fn">printf</span>(<span class="str">"<span class="fmt">%.2f</span>C = <span class="fmt">%.2f</span>F"</span>, celsius, fahrenheit);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ══ TOPIC 3 ══ -->
-      <section id="io">
-        <div class="section-number">Topic 03</div>
-        <h2>Input &amp; Output (printf &amp; scanf)</h2>
+    <!-- ══ TOPIC 3 ══ -->
+    <section id="io">
+      <div class="section-number">Topic 03</div>
+      <h2>Input &amp; Output (printf &amp; scanf)</h2>
 
-        <div class="normal-section">
-          <p>
-            <code>printf</code> = the computer's <strong>mouth</strong> 🗣️ — it
-            speaks to you. <code>scanf</code> = the computer's
-            <strong>ears</strong> 👂 — it listens to you.
-          </p>
-          <h3>Format Specifiers — The Placeholders</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Symbol</th>
-                  <th>Use for</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>%d</td>
-                  <td>int (whole number)</td>
-                </tr>
-                <tr>
-                  <td>%f</td>
-                  <td>float (decimal)</td>
-                </tr>
-                <tr>
-                  <td>%c</td>
-                  <td>char (one letter)</td>
-                </tr>
-                <tr>
-                  <td>%s</td>
-                  <td>char[] (word/name)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>Why does scanf need &amp;?</h3>
-          <ul class="steps">
-            <li>
-              <code>a</code><span class="step-arrow">→</span>The
-              <strong>name</strong> of the box.
-            </li>
-            <li>
-              <code>&amp;a</code><span class="step-arrow">→</span>The
-              <strong>address</strong> of the box — where it lives in memory.
-            </li>
-          </ul>
-          <div class="analogy">
-            <strong>Analogy</strong>Telling a delivery driver "give it to Arnas"
-            vs giving Arnas's exact home address. The <code>&amp;</code> gives
-            the exact address so the computer knows where to drop the value.
-          </div>
-          <div class="tip">
-            Exception: <code>char[]</code> arrays do NOT need
-            <code>&amp;</code>. E.g. <code>scanf("%s", name);</code>
-          </div>
+      <div class="normal-section">
+        <p>
+          <code>printf</code> = the computer's <strong>mouth</strong> 🗣️ — it
+          speaks to you. <code>scanf</code> = the computer's
+          <strong>ears</strong> 👂 — it listens to you.
+        </p>
+        <h3>Format Specifiers — The Placeholders</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Use for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>%d</td>
+                <td>int (whole number)</td>
+              </tr>
+              <tr>
+                <td>%f</td>
+                <td>float (decimal)</td>
+              </tr>
+              <tr>
+                <td>%c</td>
+                <td>char (one letter)</td>
+              </tr>
+              <tr>
+                <td>%s</td>
+                <td>char[] (word/name)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Why does scanf need &amp;?</h3>
+        <ul class="steps">
+          <li>
+            <code>a</code><span class="step-arrow">→</span>The
+            <strong>name</strong> of the box.
+          </li>
+          <li>
+            <code>&amp;a</code><span class="step-arrow">→</span>The
+            <strong>address</strong> of the box — where it lives in memory.
+          </li>
+        </ul>
 
-          <h3>Example — Ask for Age</h3>
-          <div class="code-block">
-            <div class="code-label">c — ask for age</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <div class="analogy">
+          <strong>Analogy</strong> If you tell a delivery driver, "Give this package to Arnas," they might get lost
+          because they don't know where Arnas lives. However, if you give them the home address, they know exactly which
+          house to put the package in. Similarly, the <code>&amp;</code> tells the computer exactly where in its memory
+          to "drop off" the value you typed.
+        </div>
+        <div class="tip">
+          Exception: <code>char[]</code> arrays do NOT need
+          <code>&amp;</code>. E.g. <code>scanf("%s", name);</code>
+        </div>
+
+        <h3>Example — Ask for Age</h3>
+        <div class="code-block">
+          <div class="code-label">c — ask for age</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> age;
     <span class="fn">printf</span>(<span class="str">"Enter your age: "</span>);
@@ -1270,38 +1390,37 @@
     <span class="fn">printf</span>(<span class="str">"Wow, you are <span class="fmt">%d</span> years old!"</span>, age);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type 21)</div>
-            <pre>Wow, you are 21 years old!</pre>
-          </div>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type 21)</div>
+          <pre>Wow, you are 21 years old!</pre>
+        </div>
 
-          <h3>New Line with \n</h3>
-          <div class="code-block">
-            <div class="code-label">c — newline</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>New Line with \n</h3>
+        <div class="code-block">
+          <div class="code-label">c — newline</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="fn">printf</span>(<span class="str">"Hello World!\n"</span>);
     <span class="fn">printf</span>(<span class="str">"Welcome to C programming."</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output</div>
-            <pre>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output</div>
+          <pre>
 Hello World!
-Welcome to C programming.</pre
-            >
-          </div>
-          <div class="tip">
-            <code>\n</code> means "move to the next line." Like pressing Enter
-            on a keyboard.
-          </div>
+Welcome to C programming.</pre>
+        </div>
+        <div class="tip">
+          <code>\n</code> means "move to the next line." Like pressing Enter
+          on a keyboard.
+        </div>
 
-          <h3>Example — Ask for a Name</h3>
-          <div class="code-block">
-            <div class="code-label">c — ask for name</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — Ask for a Name</h3>
+        <div class="code-block">
+          <div class="code-label">c — ask for name</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">char</span> name[<span class="num">20</span>];
     <span class="fn">printf</span>(<span class="str">"What is your name? "</span>);
@@ -1309,16 +1428,16 @@ Welcome to C programming.</pre
     <span class="fn">printf</span>(<span class="str">"Hello, <span class="fmt">%s</span>!"</span>, name);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type Suchi)</div>
-            <pre>Hello, Suchi!</pre>
-          </div>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type Suchi)</div>
+          <pre>Hello, Suchi!</pre>
+        </div>
 
-          <h3>Example — Price, Letter, and Weight</h3>
-          <div class="code-block">
-            <div class="code-label">c — multiple inputs</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — Price, Letter, and Weight</h3>
+        <div class="code-block">
+          <div class="code-label">c — multiple inputs</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">float</span> price;
     <span class="kw">char</span> letter;
@@ -1328,82 +1447,80 @@ Welcome to C programming.</pre
     <span class="fn">printf</span>(<span class="str">"Price: <span class="fmt">%.2f</span>, Letter: <span class="fmt">%c</span>, Weight: <span class="fmt">%.1f</span>"</span>, price, letter, weight);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="tip">
-            <code>%.2f</code> = 2 decimal places (e.g. <code>5.990000</code> →
-            <code>5.99</code>) &nbsp;·&nbsp; <code>%.1f</code> = 1 decimal place
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type 5.99 A 1.5)</div>
-            <pre>Price: 5.99, Letter: A, Weight: 1.5</pre>
-          </div>
         </div>
-
-        <div class="depth-section">
-          <h4>🔬 Depth Mode — How printf and scanf really work</h4>
-          <div class="d-box d-info">
-            <strong>printf — the full picture</strong><code>printf</code> reads
-            your format string character by character. When it hits a
-            <code>%</code>, it knows a variable is coming. It grabs the next
-            variable from your list, converts it to text, and slots it in. The
-            order is strict — first <code>%d</code> always gets the first
-            variable, second gets the second.
-          </div>
-          <div class="d-box d-info">
-            <strong>scanf — reading from the keyboard</strong>When your program
-            hits <code>scanf</code>, it pauses and waits. The cursor blinks. You
-            type something and press Enter. scanf reads what was typed, converts
-            it from text to the correct data type, and stores it at the memory
-            address you gave it — hence the <code>&amp;</code>.
-          </div>
-          <div class="d-box d-warn">
-            <strong>⚠️ The &amp; rule in depth</strong
-            ><code>&amp;age</code> means "give me the location of age in memory,
-            not the value." scanf needs the location because it has to write a
-            new value there. Think of the difference between "give me your
-            money" vs "tell me where your wallet is so I can put money in it."
-          </div>
-          <div class="d-box d-ok">
-            <strong>✅ Why no &amp; for char arrays?</strong
-            ><code>char name[20]</code> already IS a memory address — it's a
-            pointer to the first slot in the array. Writing
-            <code>&amp;name</code> would be giving the address of an address. C
-            handles it automatically. That's why strings are the exception.
-          </div>
-          <div class="d-box d-info">
-            <strong>%.2f fully explained</strong><code>%f</code> by default
-            prints 6 decimal places. The <code>.2</code> between
-            <code>%</code> and <code>f</code> controls precision.
-            <code>%.0f</code> = no decimals, <code>%.2f</code> = 2 decimals,
-            <code>%.5f</code> = 5. C rounds for you: <code>3.14159</code> with
-            <code>%.2f</code> → <code>3.14</code>.
-          </div>
+        <div class="tip">
+          <code>%.2f</code> = 2 decimal places (e.g. <code>5.990000</code> →
+          <code>5.99</code>) &nbsp;·&nbsp; <code>%.1f</code> = 1 decimal place
         </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type 5.99 A 1.5)</div>
+          <pre>Price: 5.99, Letter: A, Weight: 1.5</pre>
+        </div>
+      </div>
 
-        <button class="exercise-toggle-btn" onclick="toggleEx(this)">
-          <span>✏️ Exercises — Topic 03: Input / Output</span
-          ><span class="ex-arrow">▼</span>
-        </button>
-        <div class="exercise-panel">
-          <h4>Practice Problems</h4>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 1 — Greet by Name</h5>
-            <p>
-              Ask the user to enter their name. Then print:
-              <code>Nice to meet you, [name]! Welcome to C.</code>
-            </p>
-            <div class="expected">
-              <strong>Expected Output (if user types Suchi)</strong>Nice to meet
-              you, Suchi! Welcome to C.
-            </div>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+      <div class="depth-section">
+        <h4>🔬 Depth Mode — How printf and scanf really work</h4>
+        <div class="d-box d-info">
+          <strong>printf — the full picture</strong><code>printf</code> reads
+          your format string character by character. When it hits a
+          <code>%</code>, it knows a variable is coming. It grabs the next
+          variable from your list, converts it to text, and slots it in. The
+          order is strict — first <code>%d</code> always gets the first
+          variable, second gets the second.
+        </div>
+        <div class="d-box d-info">
+          <strong>scanf — reading from the keyboard</strong>When your program
+          hits <code>scanf</code>, it pauses and waits. The cursor blinks. You
+          type something and press Enter. scanf reads what was typed, converts
+          it from text to the correct data type, and stores it at the memory
+          address you gave it — hence the <code>&amp;</code>.
+        </div>
+        <div class="d-box d-warn">
+          <strong>⚠️ The &amp; rule in depth</strong><code>&amp;age</code> means "give me the location of age in memory,
+          not the value." scanf needs the location because it has to write a
+          new value there. Think of the difference between "give me your
+          money" vs "tell me where your wallet is so I can put money in it."
+        </div>
+        <div class="d-box d-ok">
+          <strong>✅ Why no &amp; for char arrays?</strong><code>char name[20]</code> already IS a memory address — it's
+          a
+          pointer to the first slot in the array. Writing
+          <code>&amp;name</code> would be giving the address of an address. C
+          handles it automatically. That's why strings are the exception.
+        </div>
+        <div class="d-box d-info">
+          <strong>%.2f fully explained</strong><code>%f</code> by default
+          prints 6 decimal places. The <code>.2</code> between
+          <code>%</code> and <code>f</code> controls precision.
+          <code>%.0f</code> = no decimals, <code>%.2f</code> = 2 decimals,
+          <code>%.5f</code> = 5. C rounds for you: <code>3.14159</code> with
+          <code>%.2f</code> → <code>3.14</code>.
+        </div>
+      </div>
+
+      <button class="exercise-toggle-btn" onclick="toggleEx(this)">
+        <span>✏️ Exercises — Topic 03: Input / Output</span><span class="ex-arrow">▼</span>
+      </button>
+      <div class="exercise-panel">
+        <h4>Practice Problems</h4>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 1 — Greet by Name</h5>
+          <p>
+            Ask the user to enter their name. Then print:
+            <code>Nice to meet you, [name]! Welcome to C.</code>
+          </p>
+          <div class="expected">
+            <strong>Expected Output (if user types Suchi)</strong>Nice to meet
+            you, Suchi! Welcome to C.
+          </div>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">char</span> name[<span class="num">30</span>];
     <span class="fn">printf</span>(<span class="str">"Enter your name: "</span>);
@@ -1411,23 +1528,23 @@ Welcome to C programming.</pre
     <span class="fn">printf</span>(<span class="str">"Nice to meet you, <span class="fmt">%s</span>! Welcome to C."</span>, name);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 2 — Sum of Two Numbers</h5>
-            <p>
-              Ask the user to enter two integers. Print their sum in the format:
-              <code>Sum: 15</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 2 — Sum of Two Numbers</h5>
+          <p>
+            Ask the user to enter two integers. Print their sum in the format:
+            <code>Sum: 15</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a, b;
     <span class="fn">printf</span>(<span class="str">"Enter two numbers: "</span>);
@@ -1435,24 +1552,24 @@ Welcome to C programming.</pre
     <span class="fn">printf</span>(<span class="str">"Sum: <span class="fmt">%d</span>"</span>, a + b);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-med">◆ Medium</div>
-            <h5>Ex 3 — Receipt Printer</h5>
-            <p>
-              Ask for: item name (char[20]), quantity (int), price per item
-              (float). Print:
-              <code>Item: Apple | Qty: 3 | Price: 1.50 | Total: 4.50</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-med">◆ Medium</div>
+          <h5>Ex 3 — Receipt Printer</h5>
+          <p>
+            Ask for: item name (char[20]), quantity (int), price per item
+            (float). Print:
+            <code>Item: Apple | Qty: 3 | Price: 1.50 | Total: 4.50</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">char</span> item[<span class="num">20</span>];
     <span class="kw">int</span> qty;
@@ -1464,196 +1581,194 @@ Welcome to C programming.</pre
            item, qty, price, qty * price);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ══ TOPIC 4 ══ -->
-      <section id="operators">
-        <div class="section-number">Topic 04</div>
-        <h2>Operators</h2>
+    <!-- ══ TOPIC 4 ══ -->
+    <section id="operators">
+      <div class="section-number">Topic 04</div>
+      <h2>Operators</h2>
 
-        <div class="normal-section">
-          <h3>Arithmetic — Basic Math</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Operator</th>
-                  <th>Meaning</th>
-                  <th>Example</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>+</td>
-                  <td>Add</td>
-                  <td>a + b</td>
-                </tr>
-                <tr>
-                  <td>-</td>
-                  <td>Subtract</td>
-                  <td>a - b</td>
-                </tr>
-                <tr>
-                  <td>*</td>
-                  <td>Multiply</td>
-                  <td>a * b</td>
-                </tr>
-                <tr>
-                  <td>/</td>
-                  <td>Divide</td>
-                  <td>a / b</td>
-                </tr>
-                <tr>
-                  <td>%</td>
-                  <td>Remainder (Modulo)</td>
-                  <td>7 % 3 = 1</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>Comparison — Returns True or False</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Operator</th>
-                  <th>Meaning</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>==</td>
-                  <td>Equal to</td>
-                </tr>
-                <tr>
-                  <td>!=</td>
-                  <td>Not equal to</td>
-                </tr>
-                <tr>
-                  <td>&gt;</td>
-                  <td>Greater than</td>
-                </tr>
-                <tr>
-                  <td>&lt;</td>
-                  <td>Less than</td>
-                </tr>
-                <tr>
-                  <td>&gt;=</td>
-                  <td>Greater or equal</td>
-                </tr>
-                <tr>
-                  <td>&lt;=</td>
-                  <td>Less or equal</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>⚠️ Classic Beginner Mistake</h3>
-          <div class="code-block">
-            <div class="code-label">c — = vs ==</div>
-            <pre>a = <span class="num">5</span>;   <span class="cmt">// ✅ Assignment — puts 5 into a</span>
+      <div class="normal-section">
+        <h3>Arithmetic — Basic Math</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operator</th>
+                <th>Meaning</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>+</td>
+                <td>Add</td>
+                <td>a + b</td>
+              </tr>
+              <tr>
+                <td>-</td>
+                <td>Subtract</td>
+                <td>a - b</td>
+              </tr>
+              <tr>
+                <td>*</td>
+                <td>Multiply</td>
+                <td>a * b</td>
+              </tr>
+              <tr>
+                <td>/</td>
+                <td>Divide</td>
+                <td>a / b</td>
+              </tr>
+              <tr>
+                <td>%</td>
+                <td>Remainder (Modulo)</td>
+                <td>7 % 3 = 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Comparison — Returns True or False</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operator</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>==</td>
+                <td>Equal to</td>
+              </tr>
+              <tr>
+                <td>!=</td>
+                <td>Not equal to</td>
+              </tr>
+              <tr>
+                <td>&gt;</td>
+                <td>Greater than</td>
+              </tr>
+              <tr>
+                <td>&lt;</td>
+                <td>Less than</td>
+              </tr>
+              <tr>
+                <td>&gt;=</td>
+                <td>Greater or equal</td>
+              </tr>
+              <tr>
+                <td>&lt;=</td>
+                <td>Less or equal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⚠️ Classic Beginner Mistake</h3>
+        <div class="code-block">
+          <div class="code-label">c — = vs ==</div>
+          <pre>a = <span class="num">5</span>;   <span class="cmt">// ✅ Assignment — puts 5 into a</span>
 a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks if a equals 5</span></pre>
-          </div>
-          <div class="warn">
-            <code>=</code> puts a value in. <code>==</code> checks if values
-            match. Mixing them up is a very common bug!
-          </div>
-          <h3>Logical Operators — Combine Conditions</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Operator</th>
-                  <th>Meaning</th>
-                  <th>Example</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>&amp;&amp;</td>
-                  <td>AND — both must be true</td>
-                  <td>a &gt; 0 &amp;&amp; b &gt; 0</td>
-                </tr>
-                <tr>
-                  <td>||</td>
-                  <td>OR — at least one must be true</td>
-                  <td>a &gt; 0 || b &gt; 0</td>
-                </tr>
-                <tr>
-                  <td>!</td>
-                  <td>NOT — flips true/false</td>
-                  <td>!(a == 1)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
-
-        <div class="depth-section">
-          <h4>🔬 Depth Mode — How Operators Really Work</h4>
-          <div class="d-box d-info">
-            <strong>Integer division — the silent trap</strong>In C, dividing
-            two integers always gives an integer result.
-            <code>7 / 2</code> gives <code>3</code>, not <code>3.5</code>. The
-            decimal is chopped off silently. To get <code>3.5</code>, at least
-            one number must be a float: <code>7.0 / 2</code>. This catches many
-            beginners off guard.
-          </div>
-          <div class="d-box d-info">
-            <strong>Modulo (%) — what it really does</strong
-            ><code>%</code> gives the remainder after division.
-            <code>7 % 3 = 1</code> because 7 ÷ 3 = 2 with 1 left over.
-            Real-world uses: checking if even (<code>n % 2 == 0</code>), getting
-            the last digit of a number (<code>n % 10</code>), or cycling through
-            a list repeatedly.
-          </div>
-          <div class="d-box d-warn">
-            <strong>⚠️ The = vs == bug in depth</strong>If you accidentally
-            write <code>if (a = 5)</code> instead of <code>if (a == 5)</code>, C
-            assigns 5 to <code>a</code> (always true!) instead of comparing.
-            Your if-block runs every single time. This is one of the most famous
-            bugs in C programming — even experienced developers make it.
-          </div>
-          <div class="d-box d-info">
-            <strong>Short-circuit evaluation in &amp;&amp; and ||</strong>With
-            <code>&amp;&amp;</code>, if the first condition is false, C skips
-            the second entirely — it already knows the whole thing is false.
-            With <code>||</code>, if the first is true, it stops checking. This
-            makes code faster and prevents crashes.
-          </div>
-          <div class="d-box d-ok">
-            <strong>✅ Comparison returns 1 or 0</strong>In C, true = 1, false =
-            0. So <code>5 &gt; 3</code> equals <code>1</code>. You can even
-            store it: <code>int result = (5 &gt; 3);</code> — result will be
-            <code>1</code>. This is how if-statements work under the hood.
-          </div>
+        <div class="warn">
+          <code>=</code> puts a value in. <code>==</code> checks if values
+          match. Mixing them up is a very common bug!
         </div>
+        <h3>Logical Operators — Combine Conditions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Operator</th>
+                <th>Meaning</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&amp;&amp;</td>
+                <td>AND — both must be true</td>
+                <td>a &gt; 0 &amp;&amp; b &gt; 0</td>
+              </tr>
+              <tr>
+                <td>||</td>
+                <td>OR — at least one must be true</td>
+                <td>a &gt; 0 || b &gt; 0</td>
+              </tr>
+              <tr>
+                <td>!</td>
+                <td>NOT — flips true/false</td>
+                <td>!(a == 1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-        <button class="exercise-toggle-btn" onclick="toggleEx(this)">
-          <span>✏️ Exercises — Topic 04: Operators</span
-          ><span class="ex-arrow">▼</span>
-        </button>
-        <div class="exercise-panel">
-          <h4>Practice Problems</h4>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 1 — All Five Operations</h5>
-            <p>
-              Given <code>a = 20</code> and <code>b = 6</code>, print the result
-              of all 5 arithmetic operators, one per line. E.g.
-              <code>20 + 6 = 26</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+      <div class="depth-section">
+        <h4>🔬 Depth Mode — How Operators Really Work</h4>
+        <div class="d-box d-info">
+          <strong>Integer division — the silent trap</strong>In C, dividing
+          two integers always gives an integer result.
+          <code>7 / 2</code> gives <code>3</code>, not <code>3.5</code>. The
+          decimal is chopped off silently. To get <code>3.5</code>, at least
+          one number must be a float: <code>7.0 / 2</code>. This catches many
+          beginners off guard.
+        </div>
+        <div class="d-box d-info">
+          <strong>Modulo (%) — what it really does</strong><code>%</code> gives the remainder after division.
+          <code>7 % 3 = 1</code> because 7 ÷ 3 = 2 with 1 left over.
+          Real-world uses: checking if even (<code>n % 2 == 0</code>), getting
+          the last digit of a number (<code>n % 10</code>), or cycling through
+          a list repeatedly.
+        </div>
+        <div class="d-box d-warn">
+          <strong>⚠️ The = vs == bug in depth</strong>If you accidentally
+          write <code>if (a = 5)</code> instead of <code>if (a == 5)</code>, C
+          assigns 5 to <code>a</code> (always true!) instead of comparing.
+          Your if-block runs every single time. This is one of the most famous
+          bugs in C programming — even experienced developers make it.
+        </div>
+        <div class="d-box d-info">
+          <strong>Short-circuit evaluation in &amp;&amp; and ||</strong>With
+          <code>&amp;&amp;</code>, if the first condition is false, C skips
+          the second entirely — it already knows the whole thing is false.
+          With <code>||</code>, if the first is true, it stops checking. This
+          makes code faster and prevents crashes.
+        </div>
+        <div class="d-box d-ok">
+          <strong>✅ Comparison returns 1 or 0</strong>In C, true = 1, false =
+          0. So <code>5 &gt; 3</code> equals <code>1</code>. You can even
+          store it: <code>int result = (5 &gt; 3);</code> — result will be
+          <code>1</code>. This is how if-statements work under the hood.
+        </div>
+      </div>
+
+      <button class="exercise-toggle-btn" onclick="toggleEx(this)">
+        <span>✏️ Exercises — Topic 04: Operators</span><span class="ex-arrow">▼</span>
+      </button>
+      <div class="exercise-panel">
+        <h4>Practice Problems</h4>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 1 — All Five Operations</h5>
+          <p>
+            Given <code>a = 20</code> and <code>b = 6</code>, print the result
+            of all 5 arithmetic operators, one per line. E.g.
+            <code>20 + 6 = 26</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a = <span class="num">20</span>, b = <span class="num">6</span>;
     <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> + <span class="fmt">%d</span> = <span class="fmt">%d</span>\n"</span>, a, b, a+b);
@@ -1663,47 +1778,47 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> %% <span class="fmt">%d</span> = <span class="fmt">%d</span>\n"</span>, a, b, a%b);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 2 — Is Even or Odd?</h5>
-            <p>
-              Store <code>n = 17</code>. Use <code>%</code> to find the
-              remainder when divided by 2 and print: <code>17 % 2 = 1</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 2 — Is Even or Odd?</h5>
+          <p>
+            Store <code>n = 17</code>. Use <code>%</code> to find the
+            remainder when divided by 2 and print: <code>17 % 2 = 1</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> n = <span class="num">17</span>;
     <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> %% 2 = <span class="fmt">%d</span>"</span>, n, n % <span class="num">2</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-med">◆ Medium</div>
-            <h5>Ex 3 — Comparison Report</h5>
-            <p>
-              Ask the user for two numbers. Print whether <code>a == b</code>,
-              <code>a != b</code>, <code>a &gt; b</code>, and
-              <code>a &lt; b</code> — each as 1 (true) or 0 (false), one per
-              line.
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-med">◆ Medium</div>
+          <h5>Ex 3 — Comparison Report</h5>
+          <p>
+            Ask the user for two numbers. Print whether <code>a == b</code>,
+            <code>a != b</code>, <code>a &gt; b</code>, and
+            <code>a &lt; b</code> — each as 1 (true) or 0 (false), one per
+            line.
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a, b;
     <span class="fn">printf</span>(<span class="str">"Enter two numbers: "</span>);
@@ -1714,41 +1829,41 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     <span class="fn">printf</span>(<span class="str">"a &lt;  b: <span class="fmt">%d</span>\n"</span>, a &lt; b);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ══ TOPIC 5 ══ -->
-      <section id="conditions">
-        <div class="section-number">Topic 05</div>
-        <h2>Conditions (if / else if / else)</h2>
+    <!-- ══ TOPIC 5 ══ -->
+    <section id="conditions">
+      <div class="section-number">Topic 05</div>
+      <h2>Conditions (if / else if / else)</h2>
 
-        <div class="normal-section">
-          <p>
-            Conditions are like road signs — the computer looks at your value
-            and picks a path.
-          </p>
-          <ul class="steps">
-            <li>
-              <code>if</code><span class="step-arrow">→</span>Check the first
-              condition. If true, run this. Skip the rest.
-            </li>
-            <li>
-              <code>else if</code><span class="step-arrow">→</span>Check another
-              condition. Only runs if the one above was false.
-            </li>
-            <li>
-              <code>else</code><span class="step-arrow">→</span>Runs if nothing
-              above matched. The catch-all.
-            </li>
-          </ul>
+      <div class="normal-section">
+        <p>
+          Conditions are like road signs — the computer looks at your value
+          and picks a path.
+        </p>
+        <ul class="steps">
+          <li>
+            <code>if</code><span class="step-arrow">→</span>Check the first
+            condition. If true, run this. Skip the rest.
+          </li>
+          <li>
+            <code>else if</code><span class="step-arrow">→</span>Check another
+            condition. Only runs if the one above was false.
+          </li>
+          <li>
+            <code>else</code><span class="step-arrow">→</span>Runs if nothing
+            above matched. The catch-all.
+          </li>
+        </ul>
 
-          <h3>Example — Which is Bigger?</h3>
-          <div class="code-block">
-            <div class="code-label">c — if / else</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — Which is Bigger?</h3>
+        <div class="code-block">
+          <div class="code-label">c — if / else</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a = <span class="num">10</span>;
     <span class="kw">int</span> b = <span class="num">20</span>;
@@ -1759,20 +1874,20 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     }
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="tip">
-            a = 10, b = 20. Is <code>a &gt; b</code>? No → go to
-            <code>else</code>.
-          </div>
-          <div class="output-block">
-            <div class="output-label">output</div>
-            <pre>B is the largest</pre>
-          </div>
+        </div>
+        <div class="tip">
+          a = 10, b = 20. Is <code>a &gt; b</code>? No → go to
+          <code>else</code>.
+        </div>
+        <div class="output-block">
+          <div class="output-label">output</div>
+          <pre>B is the largest</pre>
+        </div>
 
-          <h3>Example — Equal Numbers</h3>
-          <div class="code-block">
-            <div class="code-label">c — if / else if / else</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — Equal Numbers</h3>
+        <div class="code-block">
+          <div class="code-label">c — if / else if / else</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a = <span class="num">20</span>;
     <span class="kw">int</span> b = <span class="num">20</span>;
@@ -1785,20 +1900,20 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     }
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="tip">
-            Is <code>a &gt; b</code>? No. Is <code>b &gt; a</code>? No. → go to
-            <code>else</code>.
-          </div>
-          <div class="output-block">
-            <div class="output-label">output</div>
-            <pre>Both are equal</pre>
-          </div>
+        </div>
+        <div class="tip">
+          Is <code>a &gt; b</code>? No. Is <code>b &gt; a</code>? No. → go to
+          <code>else</code>.
+        </div>
+        <div class="output-block">
+          <div class="output-label">output</div>
+          <pre>Both are equal</pre>
+        </div>
 
-          <h3>Example — Largest of 3 Numbers (using &amp;&amp;)</h3>
-          <div class="code-block">
-            <div class="code-label">c — largest of three</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — Largest of 3 Numbers (using &amp;&amp;)</h3>
+        <div class="code-block">
+          <div class="code-label">c — largest of three</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a = <span class="num">10</span>, b = <span class="num">25</span>, c = <span class="num">15</span>;
     <span class="kw">if</span> (a &gt; b &amp;&amp; a &gt; c) {
@@ -1810,20 +1925,20 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     }
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="tip">
-            Is <code>a &gt; b AND a &gt; c</code>? No. Is
-            <code>b &gt; a AND b &gt; c</code>? Yes!
-          </div>
-          <div class="output-block">
-            <div class="output-label">output</div>
-            <pre>B is the largest</pre>
-          </div>
+        </div>
+        <div class="tip">
+          Is <code>a &gt; b AND a &gt; c</code>? No. Is
+          <code>b &gt; a AND b &gt; c</code>? Yes!
+        </div>
+        <div class="output-block">
+          <div class="output-label">output</div>
+          <pre>B is the largest</pre>
+        </div>
 
-          <h3>Example — Positive Number Check</h3>
-          <div class="code-block">
-            <div class="code-label">c — positive check</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — Positive Number Check</h3>
+        <div class="code-block">
+          <div class="code-label">c — positive check</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a, b;
     <span class="fn">printf</span>(<span class="str">"Enter two numbers (e.g., 5 10): "</span>);
@@ -1835,20 +1950,20 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     }
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type 4 7)</div>
-            <pre>Both are positive numbers!</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type -1 5)</div>
-            <pre>At least one is not positive.</pre>
-          </div>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type 4 7)</div>
+          <pre>Both are positive numbers!</pre>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type -1 5)</div>
+          <pre>At least one is not positive.</pre>
+        </div>
 
-          <h3>Example — AND, OR, NOT Together</h3>
-          <div class="code-block">
-            <div class="code-label">c — logical operators combined</div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        <h3>Example — AND, OR, NOT Together</h3>
+        <div class="code-block">
+          <div class="code-label">c — logical operators combined</div>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> a, b;
     <span class="fn">printf</span>(<span class="str">"Enter two numbers (0 or 1): "</span>);
@@ -1858,33 +1973,31 @@ a == <span class="num">5</span>;  <span class="cmt">// ✅ Comparison — checks
     <span class="kw">if</span> (!(a == <span class="num">1</span>))          <span class="fn">printf</span>(<span class="str">"NOT: a is NOT true (it is 0)!\n"</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type 1 0)</div>
-            <pre>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type 1 0)</div>
+          <pre>
 OR: At least one is true!
-NOT: a is NOT true (it is 0)!</pre
-            >
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (if you type 1 1)</div>
-            <pre>
+NOT: a is NOT true (it is 0)!</pre>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (if you type 1 1)</div>
+          <pre>
 AND: Both are true!
-OR: At least one is true!</pre
-            >
-          </div>
+OR: At least one is true!</pre>
+        </div>
 
-          <h3>From the Textbook — Program 21: Three Versions Compared</h3>
-          <div class="tip">
-            Your textbook (page 898) shows three programs side by side that all
-            find the largest of three numbers x, y, z. Here are all three with
-            explanations.
+        <h3>From the Textbook — Program 21: Three Versions Compared</h3>
+        <div class="tip">
+          Your textbook (page 898) shows three programs side by side that all
+          find the largest of three numbers x, y, z. Here are all three with
+          explanations.
+        </div>
+        <div class="code-block">
+          <div class="code-label">
+            version 1 — only if (checks all 3 every time)
           </div>
-          <div class="code-block">
-            <div class="code-label">
-              version 1 — only if (checks all 3 every time)
-            </div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>(){
     <span class="kw">int</span> x, y, z;
     <span class="fn">printf</span>(<span class="str">"Input three integer numbers: "</span>);
@@ -1894,12 +2007,12 @@ OR: At least one is true!</pre
     <span class="kw">if</span>((z&gt;x)&amp;&amp;(z&gt;y))  <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> is the largest number"</span>,z);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-label">
+            version 2 — if...else (else attached only to 2nd if — has a bug)
           </div>
-          <div class="code-block">
-            <div class="code-label">
-              version 2 — if...else (else attached only to 2nd if — has a bug)
-            </div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>(){
     <span class="kw">int</span> x, y, z;
     <span class="fn">printf</span>(<span class="str">"Input three integer numbers: "</span>);
@@ -1909,12 +2022,12 @@ OR: At least one is true!</pre
     <span class="kw">else</span>               <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> is the largest number"</span>,z);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-label">
+            version 3 — if...else if...else ✅ best version
           </div>
-          <div class="code-block">
-            <div class="code-label">
-              version 3 — if...else if...else ✅ best version
-            </div>
-            <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+          <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>(){
     <span class="kw">int</span> x, y, z;
     <span class="fn">printf</span>(<span class="str">"Input three integer numbers: "</span>);
@@ -1924,79 +2037,76 @@ OR: At least one is true!</pre
     <span class="kw">else</span>                   <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> is the largest number"</span>,z);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-          </div>
-          <div class="output-block">
-            <div class="output-label">output (all three — input: 12 32 17)</div>
-            <pre>
+        </div>
+        <div class="output-block">
+          <div class="output-label">output (all three — input: 12 32 17)</div>
+          <pre>
 Input three integer numbers: 12 32 17
-32 is the largest number</pre
-            >
-          </div>
+32 is the largest number</pre>
         </div>
+      </div>
 
-        <div class="depth-section">
-          <h4>🔬 Depth Mode — if/else and the Textbook Comparison</h4>
-          <div class="d-box d-info">
-            <strong
-              >Why if...else if...else is better than three separate ifs</strong
-            >Three separate <code>if</code> blocks means the computer checks all
-            three every time. With <code>else if</code>, once one condition is
-            true, it skips the rest. This is faster and prevents accidental
-            double-printing if two conditions both happen to pass.
-          </div>
-          <div class="d-box d-info">
-            <strong>Reading the textbook comparison (Program 21)</strong>Your
-            book shows three versions side by side. Version 1 checks all three
-            <code>if</code> blocks every time. Version 2 adds
-            <code>else</code> — but it's only attached to the second
-            <code>if</code>, which creates a bug when x is the largest. Version
-            3 uses <code>else if</code> — clean, correct, and skips unnecessary
-            checks. Always use version 3.
-          </div>
-          <div class="d-box d-warn">
-            <strong>⚠️ Suchi types 12, Arnas types 32</strong>If Suchi enters 12
-            and Arnas enters 32 and a third person enters 17 — clearly 32 is
-            biggest. With "only if" (version 1), all three blocks are checked
-            every single run. With "if...else if...else" (version 3), as soon as
-            it confirms y=32 is biggest, it stops and prints once. Cleaner,
-            faster, and correct.
-          </div>
-          <div class="d-box d-ok">
-            <strong>✅ The else block is your safety net</strong>It runs when
-            all other conditions above it were false. It has no condition of its
-            own — it's the default answer. Think of it like "if nothing matched,
-            do this." You should always have one at the end of a chain to handle
-            unexpected inputs.
-          </div>
-          <div class="d-box d-info">
-            <strong>Can you have if without else?</strong>Yes —
-            <code>else</code> is optional. Sometimes you only want something to
-            happen if a condition is true, and do nothing otherwise. That's
-            perfectly valid C. You only add <code>else</code> when you need a
-            fallback action.
-          </div>
+      <div class="depth-section">
+        <h4>🔬 Depth Mode — if/else and the Textbook Comparison</h4>
+        <div class="d-box d-info">
+          <strong>Why if...else if...else is better than three separate ifs</strong>Three separate <code>if</code>
+          blocks means the computer checks all
+          three every time. With <code>else if</code>, once one condition is
+          true, it skips the rest. This is faster and prevents accidental
+          double-printing if two conditions both happen to pass.
         </div>
+        <div class="d-box d-info">
+          <strong>Reading the textbook comparison (Program 21)</strong>Your
+          book shows three versions side by side. Version 1 checks all three
+          <code>if</code> blocks every time. Version 2 adds
+          <code>else</code> — but it's only attached to the second
+          <code>if</code>, which creates a bug when x is the largest. Version
+          3 uses <code>else if</code> — clean, correct, and skips unnecessary
+          checks. Always use version 3.
+        </div>
+        <div class="d-box d-warn">
+          <strong>⚠️ Suchi types 12, Arnas types 32</strong>If Suchi enters 12
+          and Arnas enters 32 and a third person enters 17 — clearly 32 is
+          biggest. With "only if" (version 1), all three blocks are checked
+          every single run. With "if...else if...else" (version 3), as soon as
+          it confirms y=32 is biggest, it stops and prints once. Cleaner,
+          faster, and correct.
+        </div>
+        <div class="d-box d-ok">
+          <strong>✅ The else block is your safety net</strong>It runs when
+          all other conditions above it were false. It has no condition of its
+          own — it's the default answer. Think of it like "if nothing matched,
+          do this." You should always have one at the end of a chain to handle
+          unexpected inputs.
+        </div>
+        <div class="d-box d-info">
+          <strong>Can you have if without else?</strong>Yes —
+          <code>else</code> is optional. Sometimes you only want something to
+          happen if a condition is true, and do nothing otherwise. That's
+          perfectly valid C. You only add <code>else</code> when you need a
+          fallback action.
+        </div>
+      </div>
 
-        <button class="exercise-toggle-btn" onclick="toggleEx(this)">
-          <span>✏️ Exercises — Topic 05: Conditions</span
-          ><span class="ex-arrow">▼</span>
-        </button>
-        <div class="exercise-panel">
-          <h4>Practice Problems</h4>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-easy">● Easy</div>
-            <h5>Ex 1 — Pass or Fail</h5>
-            <p>
-              Ask Suchi to enter a score. If 50 or above → print
-              <code>Suchi passed!</code>. Otherwise → <code>Suchi failed.</code>
-            </p>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+      <button class="exercise-toggle-btn" onclick="toggleEx(this)">
+        <span>✏️ Exercises — Topic 05: Conditions</span><span class="ex-arrow">▼</span>
+      </button>
+      <div class="exercise-panel">
+        <h4>Practice Problems</h4>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-easy">● Easy</div>
+          <h5>Ex 1 — Pass or Fail</h5>
+          <p>
+            Ask Suchi to enter a score. If 50 or above → print
+            <code>Suchi passed!</code>. Otherwise → <code>Suchi failed.</code>
+          </p>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> score;
     <span class="fn">printf</span>(<span class="str">"Suchi, enter your score: "</span>);
@@ -2008,26 +2118,26 @@ Input three integer numbers: 12 32 17
     }
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-med">◆ Medium</div>
-            <h5>Ex 2 — Grade Checker</h5>
-            <p>
-              Ask for a score (0–100). Print the grade: 90+ = A, 80–89 = B,
-              70–79 = C, 60–69 = D, below 60 = F.
-            </p>
-            <div class="expected">
-              <strong>Expected Output (if score = 85)</strong>Grade: B
-            </div>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-med">◆ Medium</div>
+          <h5>Ex 2 — Grade Checker</h5>
+          <p>
+            Ask for a score (0–100). Print the grade: 90+ = A, 80–89 = B,
+            70–79 = C, 60–69 = D, below 60 = F.
+          </p>
+          <div class="expected">
+            <strong>Expected Output (if score = 85)</strong>Grade: B
+          </div>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>() {
     <span class="kw">int</span> score;
     <span class="fn">printf</span>(<span class="str">"Enter score: "</span>);
@@ -2039,28 +2149,28 @@ Input three integer numbers: 12 32 17
     <span class="kw">else</span>                   <span class="fn">printf</span>(<span class="str">"Grade: F"</span>);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
-          <div class="ex-item">
-            <div class="ex-difficulty diff-hard">▲ Hard</div>
-            <h5>Ex 3 — Textbook Program 21</h5>
-            <p>
-              Recreate Program 21 from your textbook. Ask the user for three
-              integers x, y, z. Print which is the largest using
-              <code>if...else if...else</code>. Test with: <code>12 32 17</code>
-            </p>
-            <div class="expected">
-              <strong>Expected Output</strong>Input three integer numbers: 12 32
-              17<br />32 is the largest number
-            </div>
-            <button class="show-ans-btn" onclick="toggleAns(this)">
-              Show Answer
-            </button>
-            <div class="answer-box">
-              <div class="code-block">
-                <div class="code-label">answer</div>
-                <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
+        </div>
+        <div class="ex-item">
+          <div class="ex-difficulty diff-hard">▲ Hard</div>
+          <h5>Ex 3 — Textbook Program 21</h5>
+          <p>
+            Recreate Program 21 from your textbook. Ask the user for three
+            integers x, y, z. Print which is the largest using
+            <code>if...else if...else</code>. Test with: <code>12 32 17</code>
+          </p>
+          <div class="expected">
+            <strong>Expected Output</strong>Input three integer numbers: 12 32
+            17<br />32 is the largest number
+          </div>
+          <button class="show-ans-btn" onclick="toggleAns(this)">
+            Show Answer
+          </button>
+          <div class="answer-box">
+            <div class="code-block">
+              <div class="code-label">answer</div>
+              <pre><span class="pp">#include</span> <span class="str">&lt;stdio.h&gt;</span>
 <span class="kw">int</span> <span class="fn">main</span>(){
     <span class="kw">int</span> x, y, z;
     <span class="fn">printf</span>(<span class="str">"Input three integer numbers: "</span>);
@@ -2070,124 +2180,125 @@ Input three integer numbers: 12 32 17
     <span class="kw">else</span>                   <span class="fn">printf</span>(<span class="str">"<span class="fmt">%d</span> is the largest number"</span>,z);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
-              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ══ CHEAT SHEET ══ -->
-      <section id="cheatsheet">
-        <div class="section-number">Quick Reference</div>
-        <h2>Cheat Sheet</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Thing</th>
-                <th>What it does</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>#include &lt;stdio.h&gt;</td>
-                <td>Import tools (printf, scanf)</td>
-              </tr>
-              <tr>
-                <td>int main()</td>
-                <td>Where program starts</td>
-              </tr>
-              <tr>
-                <td>return 0;</td>
-                <td>Program finished OK</td>
-              </tr>
-              <tr>
-                <td>{ }</td>
-                <td>Groups code together</td>
-              </tr>
-              <tr>
-                <td>//</td>
-                <td>Comment — computer ignores it</td>
-              </tr>
-              <tr>
-                <td>%d</td>
-                <td>Placeholder for int</td>
-              </tr>
-              <tr>
-                <td>%f</td>
-                <td>Placeholder for float</td>
-              </tr>
-              <tr>
-                <td>%c</td>
-                <td>Placeholder for char</td>
-              </tr>
-              <tr>
-                <td>%s</td>
-                <td>Placeholder for char[] (word)</td>
-              </tr>
-              <tr>
-                <td>&amp;</td>
-                <td>Address — tells scanf where to store</td>
-              </tr>
-              <tr>
-                <td>\n</td>
-                <td>New line (like pressing Enter)</td>
-              </tr>
-              <tr>
-                <td>=</td>
-                <td>Put a value in (assignment)</td>
-              </tr>
-              <tr>
-                <td>==</td>
-                <td>Check if values match (comparison)</td>
-              </tr>
-              <tr>
-                <td>&amp;&amp;</td>
-                <td>AND — both must be true</td>
-              </tr>
-              <tr>
-                <td>||</td>
-                <td>OR — one must be true</td>
-              </tr>
-              <tr>
-                <td>!</td>
-                <td>NOT — flips true/false</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
+    <!-- ══ CHEAT SHEET ══ -->
+    <section id="cheatsheet">
+      <div class="section-number">Quick Reference</div>
+      <h2>Cheat Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Thing</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#include &lt;stdio.h&gt;</td>
+              <td>Import tools (printf, scanf)</td>
+            </tr>
+            <tr>
+              <td>int main()</td>
+              <td>Where program starts</td>
+            </tr>
+            <tr>
+              <td>return 0;</td>
+              <td>Program finished OK</td>
+            </tr>
+            <tr>
+              <td>{ }</td>
+              <td>Groups code together</td>
+            </tr>
+            <tr>
+              <td>//</td>
+              <td>Comment — computer ignores it</td>
+            </tr>
+            <tr>
+              <td>%d</td>
+              <td>Placeholder for int</td>
+            </tr>
+            <tr>
+              <td>%f</td>
+              <td>Placeholder for float</td>
+            </tr>
+            <tr>
+              <td>%c</td>
+              <td>Placeholder for char</td>
+            </tr>
+            <tr>
+              <td>%s</td>
+              <td>Placeholder for char[] (word)</td>
+            </tr>
+            <tr>
+              <td>&amp;</td>
+              <td>Address — tells scanf where to store</td>
+            </tr>
+            <tr>
+              <td>\n</td>
+              <td>New line (like pressing Enter)</td>
+            </tr>
+            <tr>
+              <td>=</td>
+              <td>Put a value in (assignment)</td>
+            </tr>
+            <tr>
+              <td>==</td>
+              <td>Check if values match (comparison)</td>
+            </tr>
+            <tr>
+              <td>&amp;&amp;</td>
+              <td>AND — both must be true</td>
+            </tr>
+            <tr>
+              <td>||</td>
+              <td>OR — one must be true</td>
+            </tr>
+            <tr>
+              <td>!</td>
+              <td>NOT — flips true/false</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-      Made for beginners. Keep it simple, keep coding.
-      <span class="acc">🚀</span>
-      <div class="creator">Created by <em>Arnas</em></div>
-    </footer>
+  <footer>
+    Made for beginners. Keep it simple, keep coding.
+    <span class="acc">🚀</span>
+    <div class="creator">Created by <em>Arnas</em></div>
+  </footer>
 
-    <script>
-      function setMode(mode) {
-        const btns = document.querySelectorAll(".mode-btn");
-        btns.forEach((b) => b.classList.remove("active"));
-        if (mode === "depth") {
-          document.body.classList.add("depth-mode");
-          btns[1].classList.add("active");
-        } else {
-          document.body.classList.remove("depth-mode");
-          btns[0].classList.add("active");
-        }
+  <script>
+    function setMode(mode) {
+      const btns = document.querySelectorAll(".mode-btn");
+      btns.forEach((b) => b.classList.remove("active"));
+      if (mode === "depth") {
+        document.body.classList.add("depth-mode");
+        btns[1].classList.add("active");
+      } else {
+        document.body.classList.remove("depth-mode");
+        btns[0].classList.add("active");
       }
-      function toggleEx(btn) {
-        btn.classList.toggle("open");
-        btn.nextElementSibling.classList.toggle("open");
-      }
-      function toggleAns(btn) {
-        const box = btn.nextElementSibling;
-        box.classList.toggle("open");
-        btn.textContent = box.classList.contains("open")
-          ? "Hide Answer"
-          : "Show Answer";
-      }
-    </script>
-  </body>
+    }
+    function toggleEx(btn) {
+      btn.classList.toggle("open");
+      btn.nextElementSibling.classList.toggle("open");
+    }
+    function toggleAns(btn) {
+      const box = btn.nextElementSibling;
+      box.classList.toggle("open");
+      btn.textContent = box.classList.contains("open")
+        ? "Hide Answer"
+        : "Show Answer";
+    }
+  </script>
+</body>
+
 </html>
